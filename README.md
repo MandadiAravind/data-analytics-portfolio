@@ -12,19 +12,21 @@ An end-to-end analysis of the Sample Superstore dataset, covering data cleaning,
 - [View the dashboard screenshot](Project-1-Retail-Sales-Analysis/Dashboard_screenshot.png)
 - [View the dataset](data/SampleSuperstore.csv)
 
-### 2. Sales Data Analysis using Python and SQL | Pandas, PostgreSQL
-A reproducible sales analytics project using the UCI Online Retail dataset. Python prepares transaction data and customer RFM features; PostgreSQL queries explore monthly sales, products, countries, and customer value.
+### 2. HR Employee Attrition Analysis | Python, PostgreSQL, Excel, Power BI
+An end-to-end HR analytics case study using a fictional IBM-created practice dataset. Includes Python data preparation, PostgreSQL business queries, Excel reporting guidance and Power BI DAX/dashboard planning.
 
-- [View project documentation and setup instructions](Project-2-Sales-Data-Analysis-Python-SQL/README.md)
-- [View Python data preparation script](Project-2-Sales-Data-Analysis-Python-SQL/src/prepare_data.py)
-- [View PostgreSQL analysis queries](Project-2-Sales-Data-Analysis-Python-SQL/sql/analysis_queries.sql)
+- [View project documentation](Project-2-HR-Employee-Attrition-Analysis/README.md)
+- [View Python data preparation script](Project-2-HR-Employee-Attrition-Analysis/src/prepare_data.py)
+- [View PostgreSQL analysis queries](Project-2-HR-Employee-Attrition-Analysis/sql/analysis_queries.sql)
+- [View Power BI measures](Project-2-HR-Employee-Attrition-Analysis/powerbi/dax_measures.md)
+- [View Excel analysis guide](Project-2-HR-Employee-Attrition-Analysis/excel/analysis_guide.md)
 
 ## Skills Demonstrated
 - **Programming & analysis:** Python, Pandas, NumPy
 - **Databases & querying:** SQL, PostgreSQL
 - **Data visualization:** Power BI, DAX, Matplotlib, Seaborn
 - **Data preparation:** data cleaning, validation, transformation, exploratory data analysis
-- **Reporting:** KPI tracking, dashboard development, business insight communication
+- **Reporting:** Excel, KPI tracking, dashboard development, business insight communication
 
 ## Repository Structure
 ```text
@@ -33,13 +35,13 @@ data-analytics-portfolio/
 │   ├── README.md
 │   ├── Dashboard_screenshot.png
 │   └── Superstore_Sales_Analysis.pbix
-├── Project-2-Sales-Data-Analysis-Python-SQL/
+├── Project-2-HR-Employee-Attrition-Analysis/
 │   ├── README.md
 │   ├── requirements.txt
 │   ├── src/prepare_data.py
-│   └── sql/
-│       ├── schema.sql
-│       └── analysis_queries.sql
+│   ├── sql/
+│   ├── powerbi/
+│   └── excel/
 ├── data/
 │   └── SampleSuperstore.csv
 └── README.md
