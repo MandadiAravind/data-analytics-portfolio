@@ -4,7 +4,7 @@
 
 ## Data source and model
 
-For the first report, connect Power BI to the detailed `HEALTHCARE_READMISSION.SILVER.ENCOUNTERS` table (or locally import `data/processed/encounters_clean.csv`). Rename the imported table to `Encounters` so the starter DAX in `measures.dax` works.
+For the first report, connect Power BI to the detailed `HEALTHCARE_READMISSION.SILVER.ENCOUNTERS` table (or locally import `data/processed/encounters_clean.csv`). Rename the imported table to `Encounters` so the starter DAX in `measures.dax` works. The DAX column names are written in the original CSV's lowercase style; if connecting to Snowflake's uppercase column names, rename those columns in Power Query or adjust the DAX references.
 
 Use the Snowflake Gold views as reconciliation/summary sources:
 - `GOLD.READMISSION_OVERVIEW`
