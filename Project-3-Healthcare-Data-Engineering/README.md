@@ -25,7 +25,7 @@ The source includes demographic and clinical attributes. Keep row-level files pr
 
 ```text
 UCI source ZIP
-  -> Local raw CSV files (not committed to Git)
+  -> Raw CSV files committed in this repository
   -> Python + pandas (profile, clean, validate)
   -> ADLS Gen2 (raw landing)
   -> Azure Data Factory (copy/orchestration)
@@ -44,7 +44,7 @@ Project-3-Healthcare-Data-Engineering/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── data/raw/                  # Downloaded source files; Git-ignored
+├── data/raw/                  # Original UCI CSV files included in GitHub
 ├── data/processed/            # Cleaned output; Git-ignored
 ├── src/
 │   ├── profile_data.py
@@ -66,9 +66,9 @@ Project-3-Healthcare-Data-Engineering/
 
 Follow [docs/real_dataset_setup.md](docs/real_dataset_setup.md).
 
-1. Download the official UCI ZIP.
-2. Extract `diabetic_data.csv` and `IDS_mapping.csv` into `data/raw/`.
-3. Do not commit the raw or processed CSV files.
+1. The original `diabetic_data.csv` and `IDS_mapping.csv` files are already included in `data/raw/`.
+2. Download them directly from this repository if needed; the official UCI ZIP is also linked in `data/raw/README.md` only if you want the source archive.
+3. Do not commit locally generated processed outputs.
 4. Install dependencies: `python -m pip install -r requirements.txt`.
 
 ## 6. Run the local Python workflow
@@ -128,7 +128,7 @@ See [data dictionary](docs/data_dictionary.md) and [quality rules](docs/data_qua
 - [x] Unit tests updated for UCI encounter-cleaning rules.
 - [x] Snowflake schema, load, transformation and simulated MERGE SQL updated.
 - [x] ADF guides and Power BI dashboard plan updated.
-- [ ] Download and inspect the original UCI files locally.
+- [x] Add the original UCI source CSV files to the GitHub repository.
 - [ ] Run profiling, cleaning and unit tests; record actual output.
 - [ ] Validate Snowflake SQL and reconcile loaded rows.
 - [ ] Build and test the ADF pipeline.
