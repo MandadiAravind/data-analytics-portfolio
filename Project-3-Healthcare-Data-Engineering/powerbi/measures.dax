@@ -1,8 +1,8 @@
-// Create these measures after loading the corresponding Gold tables.
-// Adjust table and column names if your Snowflake model differs.
+// Create these measures after loading the matching Gold views.
+// The appointment Gold view is aggregated; SUM the count column, not COUNTROWS.
 
 Total Appointments =
-COUNTROWS ( APPOINTMENT_DAILY_SUMMARY )
+SUM ( APPOINTMENT_DAILY_SUMMARY[APPOINTMENT_COUNT] )
 
 Completed Appointments =
 CALCULATE (
