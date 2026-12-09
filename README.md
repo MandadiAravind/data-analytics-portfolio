@@ -22,15 +22,18 @@ An HR analytics case study using a fictional IBM-created practice dataset. Inclu
 - [Power BI measures](Project-2-HR-Employee-Attrition-Analysis/powerbi/dax_measures.md)
 - [Excel analysis guide](Project-2-HR-Employee-Attrition-Analysis/excel/analysis_guide.md)
 
-### 3. Healthcare Data Engineering Pipeline | Python, Azure Data Factory, Azure Data Lake, Snowflake, SQL, Power BI
-**Status: In progress.** A planned end-to-end pipeline using synthetic healthcare operations data. The starter repository includes a reproducible sample-data generator, Snowflake database/schema setup SQL, example transformations, an Azure Data Factory implementation guide and a Power BI dashboard plan. Cloud resources and the full pipeline are not yet deployed or validated.
+### 3. Healthcare Data Engineering Pipeline | Python, Azure Data Factory, ADLS Gen2, Snowflake, SQL, Power BI
+**Status: project implementation prepared; cloud deployment and end-to-end execution still need to be practised and verified.** Includes synthetic data generation, local data validation and tests, Snowflake Bronze/Silver/Gold SQL, Streams/MERGE incremental-loading example, ADF implementation guidance and Power BI measures/dashboard plan.
 
 - [Project overview and setup](Project-3-Healthcare-Data-Engineering/README.md)
 - [Synthetic data generator](Project-3-Healthcare-Data-Engineering/src/generate_sample_data.py)
+- [Data validation script](Project-3-Healthcare-Data-Engineering/src/validate_data.py)
+- [Automated tests](Project-3-Healthcare-Data-Engineering/tests/test_data_quality.py)
 - [Snowflake setup SQL](Project-3-Healthcare-Data-Engineering/snowflake/01_database_and_schemas.sql)
-- [Snowflake transformation examples](Project-3-Healthcare-Data-Engineering/snowflake/02_transformations.sql)
-- [Azure Data Factory implementation guide](Project-3-Healthcare-Data-Engineering/azure-data-factory/implementation_guide.md)
-- [Data dictionary](Project-3-Healthcare-Data-Engineering/docs/data_dictionary.md)
+- [Snowflake transformations](Project-3-Healthcare-Data-Engineering/snowflake/02_transformations.sql)
+- [Incremental loading example](Project-3-Healthcare-Data-Engineering/snowflake/03_incremental_merge_pattern.sql)
+- [ADF pipeline design](Project-3-Healthcare-Data-Engineering/azure-data-factory/pipeline_design.md)
+- [Power BI DAX measures](Project-3-Healthcare-Data-Engineering/powerbi/measures.dax)
 
 ## Skills Demonstrated / In Progress
 - **Programming & analysis:** Python, Pandas, NumPy
