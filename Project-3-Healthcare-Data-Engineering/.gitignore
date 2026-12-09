@@ -4,6 +4,8 @@ __pycache__/
 *.py[cod]
 .env
 .DS_Store
-# Ignore generated sample data; keep the folder in Git.
+# Keep downloaded source data out of the public repository.
+data/raw/
+# Ignore any leftover generated sample CSVs from the previous scaffold.
 data/sample/*.csv
 !data/sample/.gitkeep
