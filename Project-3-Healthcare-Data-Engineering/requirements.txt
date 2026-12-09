@@ -1,2 +1,1 @@
-# Python dependency for working with the real UCI CSV dataset.
-pandas>=2.2
+pandas>=2.2,<4.0
