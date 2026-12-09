@@ -6,6 +6,7 @@ __pycache__/
 .DS_Store
 # Keep downloaded source data out of the public repository.
 data/raw/
+data/processed/
 # Ignore any leftover generated sample CSVs from the previous scaffold.
 data/sample/*.csv
 !data/sample/.gitkeep
