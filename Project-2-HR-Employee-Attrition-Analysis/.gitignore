@@ -1,0 +1,1 @@
+.venv/\n__pycache__/\n*.py[cod]\ndata/*.csv\noutput/*.csv\n*.xlsx\n.env\n
