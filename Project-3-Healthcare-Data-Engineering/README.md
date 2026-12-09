@@ -97,14 +97,14 @@ python -m unittest discover -s tests -v
 ```
 
 - `profile_data.py` displays row/column counts, a preview, missing-value markers and readmission categories.
-- `prepare_data.py` replaces the source marker `?` with missing values, removes duplicate encounter IDs, converts selected count/day columns to numeric, and writes `data/processed/encounters_clean.csv`.
+- `prepare_data.py` replaces the source marker `?` with missing values, removes duplicate encounter IDs, converts selected count/day columns to numeric, and writes `data/processed/encounters_clean.csv`.\n- `validate_data.py` checks encounter IDs, patient identifiers, readmission categories and hospital-stay values.
 - The unit tests use a small in-memory example and do not require uploading real records.
 
 The preparation script preserves repeated `patient_nbr` values because one patient can have multiple encounters. It keeps identifiers as text and does not silently treat `?` as zero.
 
 ## 7. Snowflake
 
-The `snowflake/` folder contains a starter BRONZE schema, SILVER cleaning query and GOLD readmission views. Review column mappings against the downloaded CSV header before loading. The mapping file `IDS_mapping.csv` must be inspected separately; do not assume its sectioned layout is a simple flat CSV.
+The `snowflake/` folder contains a BRONZE schema (`01_database_and_schemas.sql`), raw CSV load command (`04_load_data.sql`), SILVER cleaning query and GOLD readmission views (`02_transformations.sql`), plus an optional simulated MERGE example (`03_incremental_merge_pattern.sql`). Review column mappings against the downloaded CSV header before loading. The mapping file `IDS_mapping.csv` must be inspected separately; do not assume its sectioned layout is a simple flat CSV.
 
 Execute SQL only in your own Snowflake account after confirming the table and file-format mappings. Reconcile source and target row counts. The scripts have not yet been run against a Snowflake account.
 
@@ -140,7 +140,7 @@ See [data dictionary](docs/data_dictionary.md) and [quality rules](docs/data_qua
 - [x] Switched project design and documentation to the real UCI dataset.
 - [x] Added local profiling and cleaning starter scripts.
 - [x] Replaced the old synthetic tests with UCI cleaning-rule unit tests.
-- [x] Reworked Snowflake SQL, ADF guides, and Power BI plan for encounter/readmission data.
+- [x] Reworked Snowflake SQL, ADF guides, and Power BI plan for encounter/readmission data.\n- [x] Added an explicit Snowflake COPY INTO script for the 50 source encounter fields.
 - [ ] Download and inspect the original UCI files locally.
 - [ ] Run profiling, cleaning and unit tests; record actual output.
 - [ ] Validate Snowflake SQL and reconcile loaded rows.
