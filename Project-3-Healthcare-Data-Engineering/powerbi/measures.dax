@@ -1,0 +1,52 @@
+// Create these measures after loading the corresponding Gold tables.
+// Adjust table and column names if your Snowflake model differs.
+
+Total Appointments =
+COUNTROWS ( APPOINTMENT_DAILY_SUMMARY )
+
+Completed Appointments =
+CALCULATE (
+    [Total Appointments],
+    APPOINTMENT_DAILY_SUMMARY[STATUS] = "Completed"
+)
+
+Cancelled Appointments =
+CALCULATE (
+    [Total Appointments],
+    APPOINTMENT_DAILY_SUMMARY[STATUS] = "Cancelled"
+)
+
+No-Show Appointments =
+CALCULATE (
+    [Total Appointments],
+    APPOINTMENT_DAILY_SUMMARY[STATUS] = "No-show"
+)
+
+Appointment Completion Rate =
+DIVIDE ( [Completed Appointments], [Total Appointments], 0 )
+
+Appointment Cancellation Rate =
+DIVIDE ( [Cancelled Appointments], [Total Appointments], 0 )
+
+Appointment No-Show Rate =
+DIVIDE ( [No-Show Appointments], [Total Appointments], 0 )
+
+Total Admissions =
+SUM ( ADMISSION_SUMMARY[ADMISSION_COUNT] )
+
+Average Length of Stay (Days) =
+DIVIDE (
+    SUMX (
+        ADMISSION_SUMMARY,
+        ADMISSION_SUMMARY[AVG_LENGTH_OF_STAY_DAYS]
+            * ADMISSION_SUMMARY[ADMISSION_COUNT]
+    ),
+    [Total Admissions],
+    0
+)
+
+Total Bills =
+SUM ( BILLING_SUMMARY[BILL_COUNT] )
+
+Total Billed Amount =
+SUM ( BILLING_SUMMARY[TOTAL_BILLED_AMOUNT] )
