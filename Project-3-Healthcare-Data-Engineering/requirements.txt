@@ -1,2 +1,2 @@
-# Runtime uses only the Python standard library (Python 3.10+ recommended).
-# Run automated tests with: python -m unittest discover -s tests -v
+# Python dependency for working with the real UCI CSV dataset.
+pandas>=2.2
