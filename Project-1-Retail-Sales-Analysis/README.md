@@ -1,80 +1,89 @@
 # Retail Sales Analysis and Power BI Dashboard
 
 ## Project Overview
-This project explores the Sample Superstore retail dataset to understand sales performance and profitability across product categories, sub-categories, regions, customer segments, and shipping modes. The work includes data preparation and exploratory data analysis in Python, followed by an interactive Power BI dashboard.
+This project analyzes the Sample Superstore dataset to understand sales performance and profitability across product categories, sub-categories, regions, customer segments and shipping modes. Python is used for data-quality checks and exploratory analysis, and Power BI is used to present interactive business KPIs.
 
 ## Dashboard Preview
 ![Superstore Sales and Profit Dashboard](Dashboard_screenshot.png)
 
-## Business Problem
-Retail teams need to understand where sales and profits are being generated, which product areas are losing money, and how discounting relates to profitability. This analysis uses the available order-level fields to surface those patterns.
+- [Open the Power BI dashboard (.pbix)](Superstore_Sales_Analysis.pbix)
+- [View the dashboard screenshot](Dashboard_screenshot.png)
 
-## Tools and Technologies
-- **Python:** data preparation and exploratory data analysis
-- **Pandas and NumPy:** data manipulation and summary analysis
-- **Matplotlib and Seaborn:** data visualization
-- **Power BI and DAX:** KPI measures and interactive dashboard
+## Business Problem
+Retail stakeholders need to understand which categories and regions contribute to sales and profit, where losses occur, and how discounting is associated with profitability. The analysis summarizes these patterns using the fields available in the dataset.
+
+## Tools
+- Python, Pandas and NumPy
+- Matplotlib and Seaborn
+- Power BI and DAX
+- GitHub
 
 ## Dataset
-The original dataset contains **9,994 records and 13 columns**. After the cleaning step, **9,977 records** were retained for analysis.
+- Repository file: [SampleSuperstore.csv](../data/SampleSuperstore.csv)
+- Source shape: **9,994 rows × 13 columns**
+- Previously prepared analysis dataset: **9,977 rows × 13 columns**
+- The available fields are Ship Mode, Segment, Country, City, State, Postal Code, Region, Category, Sub-Category, Sales, Quantity, Discount and Profit.
+- **There is no Product Name or Order Date column** in this version of the dataset.
 
-The 13 fields are:
-- Ship Mode
-- Segment
-- Country
-- City
-- State
-- Postal Code
-- Region
-- Category
-- Sub-Category
-- Sales
-- Quantity
-- Discount
-- Profit
+See the [data dictionary](docs/data_dictionary.md) for field definitions and limitations.
 
-The dataset does not contain a Product Name field.
+## Workflow
+1. Load and validate the 13 expected columns.
+2. Review missing values, duplicate rows and numeric data quality.
+3. Summarize sales, profit, quantity and aggregate profit margin.
+4. Compare category, region, segment and sub-category performance.
+5. Explore the relationship between discount and profit.
+6. Present the main KPIs and comparisons in Power BI.
 
-## Project Workflow
+The reproducible script in this repository performs a data-quality audit and generates summaries from the source CSV. It does not silently delete rows. The earlier 9,977-row prepared analysis is reported separately; review the original notebook's cleaning decisions if you need to reproduce that exact row count.
 
-### 1. Data Cleaning and Preparation
-- Checked the dataset for missing values and data quality issues.
-- Reviewed duplicate records and prepared the data for analysis.
-- Checked numerical fields and explored outliers.
-- Prepared the cleaned dataset for further analysis.
+## Run the Python Analysis
+From the repository root:
 
-### 2. Exploratory Data Analysis with Python
-- Summarized sales, profit, quantity, and discount.
-- Compared performance across categories, sub-categories, regions, and customer segments.
-- Examined the relationship between discount and profit.
-- Identified sub-categories with negative profit.
+```bash
+cd Project-1-Retail-Sales-Analysis
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+pip install -r requirements.txt
+python src/retail_sales_analysis.py
+```
 
-### 3. Power BI Dashboard
-- Created KPI cards for Total Sales, Total Profit, Total Quantity, and Profit Margin.
-- Built visuals to compare performance across categories, regions, segments, and sub-categories.
-- Added slicers and filters for interactive exploration.
-- Designed the dashboard to provide a consolidated view of sales and profitability.
+The script creates an `output/` folder containing:
+- Data-quality audit and missing-values report
+- Category, regional, segment and sub-category summaries
+- Discount-profit correlation summary
+- Sales by category, profit by region and lowest-profit sub-category charts
 
-## Key Business Insights
+## Power BI Dashboard
+The dashboard file is included in this project. It contains KPI cards for Total Sales, Total Profit, Total Quantity and Profit Margin, plus category/region/segment/sub-category visuals and interactive slicers.
+
+See [DAX measure definitions and visual guidance](powerbi/dax_measures.md). Use the slicers for Region, Category, Segment and Ship Mode to explore the report.
+
+## Key Business Findings
+The following findings are from the completed analysis previously documented for the 9,977-row prepared dataset. Amounts are shown in the dataset's numeric units.
 
 ### Category Performance
+
 | Category | Sales | Profit | Profit Margin |
 |---|---:|---:|---:|
 | Technology | 836,154.03 | 145,454.95 | 17.40% |
 | Furniture | 741,306.31 | 18,421.81 | 2.49% |
 | Office Supplies | 718,735.24 | 122,364.66 | 17.03% |
 
-Technology generated the highest sales and profit among the three categories. Furniture had a much lower profit margin than the other categories.
+Technology generated the highest sales and profit. Furniture had a substantially lower profit margin than the other categories.
 
 ### Regional Performance
 - West generated the highest regional profit: **108,329.81**.
 - Central generated the lowest regional profit: **39,655.88**.
-- West had the highest regional profit margin at approximately **14.94%**.
-- Central had the lowest regional profit margin at approximately **7.92%**.
+- West had the highest regional profit margin: approximately **14.94%**.
+- Central had the lowest regional profit margin: approximately **7.92%**.
 
 ### Customer Segment Performance
 - Consumer generated the highest total sales: approximately **1.16 million**.
-- Home Office had the highest profit margin among the three segments at approximately **14.04%**.
+- Home Office had the highest profit margin among the three segments: approximately **14.04%**.
 
 ### Sub-Category Profitability
 The following sub-categories recorded negative profit:
@@ -82,23 +91,34 @@ The following sub-categories recorded negative profit:
 - Bookcases: **-3,472.56**
 - Supplies: **-1,189.10**
 
-These areas may require further review of pricing, costs, and discount policies.
+These areas may warrant further review of discounting, pricing and costs.
 
 ### Discount and Profit
-The correlation between discount and profit was approximately **-0.22**, indicating a negative relationship in this dataset. This is an association and does not, by itself, establish causation.
+The discount-profit correlation was approximately **-0.22**, indicating a negative association in this dataset. Correlation does not establish causation.
 
 ## Project Files
-- [Power BI Dashboard (.pbix)](Superstore_Sales_Analysis.pbix)
-- [Dashboard Screenshot](Dashboard_screenshot.png)
-- [Dataset (CSV)](../data/SampleSuperstore.csv)
+```text
+Project-1-Retail-Sales-Analysis/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── Dashboard_screenshot.png
+├── Superstore_Sales_Analysis.pbix
+├── src/
+│   └── retail_sales_analysis.py
+├── docs/
+│   └── data_dictionary.md
+├── powerbi/
+│   └── dax_measures.md
+└── output/                 # Generated locally; not committed
+```
 
-## How to Explore
-1. Open the `Superstore_Sales_Analysis.pbix` file using Microsoft Power BI Desktop.
-2. Use the dashboard slicers and filters to explore the available dimensions.
-3. Refer to the sections above for the main findings from the Python analysis.
-
-## Project Status
-Python data cleaning and exploratory analysis completed. Power BI dashboard created.
+## Limitations
+- The dataset contains no Order Date, so monthly or yearly trends cannot be analyzed.
+- It contains no Product Name or customer identifier, so product-level or customer-level analysis is not possible.
+- The dataset is a sample and should not be treated as a complete representation of an actual retailer.
+- Discount-profit correlation is descriptive and does not prove a causal relationship.
+- The 9,977-row cleaned dataset mentioned above should be linked to its exact cleaning notebook or script before claiming full reproducibility of that specific cleaning process.
 
 ## Author
 **Mandadi Aravind**  
