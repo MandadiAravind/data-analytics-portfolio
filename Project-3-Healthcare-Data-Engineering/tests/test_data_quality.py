@@ -1,56 +1,37 @@
-"""Basic automated tests for generated synthetic healthcare source files."""
-import csv
-import subprocess
-import sys
+"""Unit tests for UCI encounter cleaning rules."""
 import unittest
-from pathlib import Path
+import pandas as pd
 
-PROJECT = Path(__file__).resolve().parents[1]
-DATA = PROJECT / "data" / "sample"
+from src.prepare_data import clean_encounters
 
 
-class HealthcareDataTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        subprocess.run(
-            [sys.executable, str(PROJECT / "src" / "generate_sample_data.py")],
-            check=True,
-        )
+class TestUCIEncounterCleaning(unittest.TestCase):
+    def setUp(self):
+        self.sample = pd.DataFrame({
+            "encounter_id": ["100", "101", "101"],
+            "patient_nbr": ["900", "901", "901"],
+            "race": ["Caucasian", "?", "AfricanAmerican"],
+            "time_in_hospital": ["3", "5", "5"],
+            "readmitted": ["NO", "<30", "<30"],
+        })
 
-    def read_rows(self, name):
-        with (DATA / name).open(newline="", encoding="utf-8") as handle:
-            return list(csv.DictReader(handle))
+    def test_duplicate_encounter_is_removed(self):
+        result = clean_encounters(self.sample)
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result["encounter_id"].nunique(), 2)
 
-    def test_expected_row_counts(self):
-        self.assertEqual(len(self.read_rows("patients.csv")), 500)
-        self.assertEqual(len(self.read_rows("doctors.csv")), 25)
-        self.assertEqual(len(self.read_rows("appointments.csv")), 2000)
-        self.assertEqual(len(self.read_rows("admissions.csv")), 400)
-        self.assertEqual(len(self.read_rows("billing.csv")), 500)
+    def test_question_mark_becomes_missing(self):
+        result = clean_encounters(self.sample)
+        self.assertTrue(pd.isna(result.loc[result["encounter_id"] == "101", "race"].iloc[0]))
 
-    def test_primary_keys_are_unique(self):
-        for name, key in [
-            ("patients.csv", "patient_id"), ("doctors.csv", "doctor_id"),
-            ("appointments.csv", "appointment_id"), ("admissions.csv", "admission_id"),
-            ("billing.csv", "bill_id"),
-        ]:
-            values = [row[key] for row in self.read_rows(name)]
-            self.assertEqual(len(values), len(set(values)), name)
+    def test_count_column_becomes_numeric(self):
+        result = clean_encounters(self.sample)
+        self.assertTrue(pd.api.types.is_numeric_dtype(result["time_in_hospital"]))
 
-    def test_foreign_keys_are_valid(self):
-        patients = {r["patient_id"] for r in self.read_rows("patients.csv")}
-        doctors = {r["doctor_id"] for r in self.read_rows("doctors.csv")}
-        admissions = {r["admission_id"]: r for r in self.read_rows("admissions.csv")}
-        for row in self.read_rows("appointments.csv"):
-            self.assertIn(row["patient_id"], patients)
-            self.assertIn(row["doctor_id"], doctors)
-        for row in self.read_rows("admissions.csv"):
-            self.assertIn(row["patient_id"], patients)
-        for row in self.read_rows("billing.csv"):
-            self.assertIn(row["patient_id"], patients)
-            if row["admission_id"]:
-                self.assertIn(row["admission_id"], admissions)
-                self.assertEqual(admissions[row["admission_id"]]["patient_id"], row["patient_id"])
+    def test_repeated_patient_identifier_is_allowed(self):
+        result = clean_encounters(self.sample)
+        self.assertEqual(result["patient_nbr"].nunique(), 2)
+        self.assertEqual(len(result), 2)
 
 
 if __name__ == "__main__":
