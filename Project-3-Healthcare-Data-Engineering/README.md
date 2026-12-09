@@ -64,12 +64,7 @@ Project-3-Healthcare-Data-Engineering/
 
 ## 5. Download the data
 
-Follow [docs/real_dataset_setup.md](docs/real_dataset_setup.md).
-
-1. The original `diabetic_data.csv` and `IDS_mapping.csv` files are already included in `data/raw/`.
-2. Download them directly from this repository if needed; the official UCI ZIP is also linked in `data/raw/README.md` only if you want the source archive.
-3. Do not commit locally generated processed outputs.
-4. Install dependencies: `python -m pip install -r requirements.txt`.
+The original `diabetic_data.csv` and `IDS_mapping.csv` files are already included in `data/raw/`. You can download either CSV directly from GitHub, or download the official source ZIP from the link in `data/raw/README.md`. Install dependencies with `python -m pip install -r requirements.txt`.
 
 ## 6. Run the local Python workflow
 
