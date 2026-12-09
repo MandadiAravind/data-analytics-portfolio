@@ -1,2 +1,2 @@
-# The sample-data generator uses only the Python standard library.
-# Add packages here only when the project needs them.
+# Runtime uses only the Python standard library (Python 3.10+ recommended).
+# Run automated tests with: python -m unittest discover -s tests -v
