@@ -1,16 +1,14 @@
-# Raw dataset download
+# Original source dataset
 
-The original UCI CSV is intentionally not duplicated in this Git repository because the encounter file is approximately 19 MB and is distributed by the UCI Machine Learning Repository.
+Both original CSV files from the UCI ZIP are included in this folder:
 
-**Download the complete original dataset ZIP:**  
-https://archive.ics.uci.edu/static/public/296/diabetes+130-us-hospitals-for-years-1999-2008.zip
+- `diabetic_data.csv` — 101,766 hospital encounter records.
+- `IDS_mapping.csv` — original ID lookup mappings.
 
-After downloading, extract these two files into this folder:
+The files were checked against the ZIP uploaded for this project. Their Git blob hashes match the extracted source files.
 
-- `diabetic_data.csv`
-- `IDS_mapping.csv`
+Official source: https://archive.ics.uci.edu/dataset/296/diabetes  
+Original ZIP: https://archive.ics.uci.edu/static/public/296/diabetes+130-us-hospitals-for-years-1999-2008.zip  
+License: CC BY 4.0.
 
-Official dataset page: https://archive.ics.uci.edu/dataset/296/diabetes  
-License: CC BY 4.0. Please retain the dataset citation and attribution in the project README.
-
-The `IDS_mapping.csv` currently in this folder is the original mapping file from the UCI ZIP. The large `diabetic_data.csv` file is downloaded from the official source using the link above; it is not currently stored in this repository.
+Citation: Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US Hospitals for Years 1999–2008*. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.
