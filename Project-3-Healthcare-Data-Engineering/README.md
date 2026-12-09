@@ -1,26 +1,26 @@
 # Healthcare Readmission Data Engineering Pipeline
 
-> **Project direction updated:** This project now uses the real, publicly available UCI Diabetes 130-US Hospitals dataset. The dataset is historical (1999–2008), contains 101,766 hospital encounter records and is licensed under CC BY 4.0. This repository documents a learning project; Azure and Snowflake deployment, pipeline execution and dashboard validation are not yet complete.
+> **Project status:** The repository structure and starter implementation have been switched to the real UCI Diabetes 130-US Hospitals dataset. Local execution, Azure deployment, Snowflake loading and Power BI validation have not yet been completed. This is a learning project, not a deployed production pipeline.
 
 ## 1. Business problem
 
-Explore hospital readmission patterns for encounters involving patients diagnosed with diabetes. The main outcome field is `readmitted`, with values representing readmission within 30 days, after 30 days, or no recorded readmission.
+Explore historical hospital readmission patterns for encounters involving patients diagnosed with diabetes. The main outcome field is `readmitted`: `<30`, `>30`, or `NO`.
 
-This is an analytics and data-engineering exercise, not a clinical decision tool. The data is historical and must not be used to make medical decisions.
+This is descriptive analytics and data-engineering practice, not a clinical decision tool. The records are historical and must not be used to make medical decisions.
 
-## 2. Real dataset
+## 2. Dataset and attribution
 
 **Source:** [UCI Machine Learning Repository — Diabetes 130-US Hospitals for Years 1999–2008](https://archive.ics.uci.edu/dataset/296/diabetes)
 
 - 101,766 encounter records from 130 US hospitals and integrated delivery networks.
-- 47 listed features, with encounter and patient identifiers and a readmission outcome.
+- UCI lists 47 features; the CSV also includes encounter and patient identifiers and the readmission target.
 - Includes admission information, length of stay, diagnoses, procedures, medications and prior visit counts.
-- The source files are `diabetic_data.csv` and `IDS_mapping.csv`.
-- UCI lists the dataset under the Creative Commons Attribution 4.0 (CC BY 4.0) license.
+- Source files: `diabetic_data.csv` and `IDS_mapping.csv`.
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-**Required attribution:** Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US Hospitals for Years 1999–2008*. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.
+**Citation:** Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US Hospitals for Years 1999–2008*. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.
 
-The dataset contains demographic attributes such as age, gender and race. Although it is a public research dataset, treat row-level records carefully. Do not publish raw data copies or use it to identify or make decisions about individuals.
+The data includes demographic attributes such as age, gender and race. Do not publish raw encounter-level files in this repository, attempt re-identification, or use these records for decisions about individuals.
 
 ## 3. Target architecture
 
@@ -28,100 +28,124 @@ The dataset contains demographic attributes such as age, gender and race. Althou
 UCI source ZIP
      |
      v
-Local raw CSV files (data/raw; not committed to Git)
+Local raw CSV files (data/raw; excluded from Git)
      |
      v
-Python + pandas (profiling, cleaning and validation)
+Python + pandas (profile, clean and validate)
      |
      v
-Azure Data Lake Storage Gen2 (raw/landing zone)
+Azure Data Lake Storage Gen2 (raw landing zone)
      |
      v
 Azure Data Factory (copy and orchestration)
      |
      v
-Snowflake BRONZE (raw encounter + ID mapping data)
+Snowflake BRONZE (source encounter records)
      |
      v
-Snowflake SILVER (typed, cleaned and documented data)
+Snowflake SILVER (typed and deduplicated encounters)
      |
      v
-Snowflake GOLD (readmission and hospital operations marts)
+Snowflake GOLD (readmission reporting views)
      |
      v
 Power BI (readmission and hospital stay dashboard)
 ```
 
-The exact table design and pipeline mappings will be finalised after inspecting the source CSVs. Do not assume the previous synthetic five-table schema applies to this dataset.
+The UCI source is a static historical extract. The first pipeline run should be a full load. The optional MERGE SQL is a technical learning example, not evidence that UCI publishes ongoing updates.
 
-## 4. Repository layout
+## 4. Repository structure
 
 ```text
 Project-3-Healthcare-Data-Engineering/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── data/
-│   └── raw/                 # Downloaded UCI files; excluded from Git
-├── src/                     # Python profiling, cleaning and validation
-├── tests/                   # Data-quality tests
-├── snowflake/               # To be aligned to the UCI encounter dataset
-├── azure-data-factory/      # Pipeline design and implementation notes
-├── powerbi/                 # Dashboard plan and measures
+├── data/raw/                 # Downloaded source files; excluded from Git
+├── data/processed/           # Locally generated cleaned CSV; excluded from Git
+├── src/
+│   ├── profile_data.py
+│   ├── prepare_data.py
+│   ├── generate_sample_data.py  # Retired legacy stub
+│   └── validate_data.py        # Retired legacy stub
+├── tests/test_data_quality.py
+├── snowflake/
+├── azure-data-factory/
+├── powerbi/
 └── docs/
-    ├── real_dataset_setup.md
-    ├── data_dictionary.md
-    └── data_quality_rules.md
 ```
 
-Some existing files were created for the earlier synthetic-data version. They are retained for reference but are **not the active implementation** until reviewed and rewritten for the UCI columns. In particular, do not run the old synthetic generator, validator, tests or SQL as if they apply to the UCI dataset.
+The old synthetic-data generator and validator are now retired stubs that explain the replacement workflow. Do not use them to generate project data.
 
-## 5. Get the data
+## 5. Download the data
 
 Follow [docs/real_dataset_setup.md](docs/real_dataset_setup.md).
 
-1. Download the ZIP from the official UCI page.
+1. Download the official UCI ZIP.
 2. Extract `diabetic_data.csv` and `IDS_mapping.csv` into `data/raw/`.
-3. Keep the raw files local; Git ignores this folder.
-4. We will inspect the real columns and data types before writing cleaning code.
+3. Keep raw files local; Git ignores `data/raw/`.
+4. Install dependencies: `python -m pip install -r requirements.txt`.
 
-## 6. Planned project stages
+## 6. Run the local Python workflow
 
-1. **Source inspection:** understand rows, columns, data types, missing-value markers and key fields.
-2. **Python profiling and cleaning:** use pandas to profile nulls, duplicates, categories and invalid values; preserve a reproducible raw-to-clean process.
-3. **Data quality:** define and test rules for encounter IDs, patient IDs, allowed readmission values and source-to-clean row reconciliation.
-4. **Azure Data Factory:** create a pipeline to copy the source files into ADLS Gen2 and orchestrate loading. Configure secure connections; never commit credentials.
-5. **Snowflake:** create BRONZE, SILVER and GOLD layers based on the actual dataset; validate counts and transformation results.
-6. **Power BI:** build a dashboard for encounter volume, readmission categories, length of stay and selected operational breakdowns.
-7. **Evidence:** capture genuine run results and screenshots only after completing each stage.
+Run these commands from the Project 3 folder:
 
-## 7. Learning approach
+```bash
+python src/profile_data.py
+python src/prepare_data.py
+python -m unittest discover -s tests -v
+```
 
-We will work from the downloaded data, one small step at a time. First we will open the CSV and understand what one row represents. Code will be introduced only when it solves a clear task, with each line explained in simple language.
+- `profile_data.py` displays row/column counts, a preview, missing-value markers and readmission categories.
+- `prepare_data.py` replaces the source marker `?` with missing values, removes duplicate encounter IDs, converts selected count/day columns to numeric, and writes `data/processed/encounters_clean.csv`.
+- The unit tests use a small in-memory example and do not require uploading real records.
 
-## 8. Security, privacy and cost
+The preparation script preserves repeated `patient_nbr` values because one patient can have multiple encounters. It keeps identifiers as text and does not silently treat `?` as zero.
 
-- Do not upload raw encounter-level files to this public GitHub repository.
-- Do not commit passwords, access keys, tokens, connection strings or personal account details.
-- Use least-privilege access in Azure and Snowflake.
-- Cloud resources may incur charges. Check pricing, configure budgets and stop compute resources when not in use.
-- Do not present exploratory patterns as clinical conclusions or causal findings.
+## 7. Snowflake
 
-## 9. Skills targeted
+The `snowflake/` folder contains a starter BRONZE schema, SILVER cleaning query and GOLD readmission views. Review column mappings against the downloaded CSV header before loading. The mapping file `IDS_mapping.csv` must be inspected separately; do not assume its sectioned layout is a simple flat CSV.
 
-Python, pandas, SQL, Azure Data Lake Storage Gen2, Azure Data Factory, Snowflake, data modelling, data quality, ETL/ELT, orchestration, Power BI, Git and GitHub.
+Execute SQL only in your own Snowflake account after confirming the table and file-format mappings. Reconcile source and target row counts. The scripts have not yet been run against a Snowflake account.
 
-## 10. Completion checklist
+## 8. Azure Data Factory
 
-- [x] Switched project definition to the UCI real-world dataset.
-- [x] Documented the official source, dataset scope, license and attribution.
-- [x] Documented the target architecture and safe data-handling approach.
-- [ ] Download and inspect the UCI source files locally.
-- [ ] Build and run Python profiling and cleaning steps.
-- [ ] Add and run data-quality tests against the real source.
-- [ ] Design and execute Snowflake BRONZE, SILVER and GOLD transformations.
-- [ ] Build and validate the Azure Data Factory pipeline.
-- [ ] Build and validate the Power BI dashboard.
-- [ ] Add genuine execution evidence and update this checklist.
+Follow:
+- [ADF implementation guide](azure-data-factory/implementation_guide.md)
+- [Pipeline design](azure-data-factory/pipeline_design.md)
 
-**Status honesty:** only checked items above are complete. Do not claim that cloud services, transformations or dashboards have been deployed until they have actually been run and verified.
+The planned pipeline copies the original encounter CSV from ADLS Gen2 to Snowflake Bronze and records run counts. The UCI source is static; start with a one-time full load. Store credentials securely and never commit them.
+
+## 9. Power BI
+
+Follow:
+- [Dashboard plan](powerbi/dashboard_plan.md)
+- [DAX measures](powerbi/measures.dax)
+
+The proposed report includes encounter totals, distinct patient counts, readmission categories, average length of stay and age-band comparisons. A PBIX file is not included yet.
+
+## 10. Data quality and responsible use
+
+See [data dictionary](docs/data_dictionary.md) and [quality rules](docs/data_quality_rules.md).
+
+- One row represents an encounter, not necessarily a unique person.
+- `patient_nbr` may repeat; use distinct count for unique patients.
+- Treat `?` as a missing-value marker, not a valid category.
+- Validate encounter key uniqueness and readmission categories.
+- Keep the raw extract unchanged and reconcile row counts after cleaning.
+- Describe results as historical associations, not causal or clinical conclusions.
+
+## 11. Completion checklist
+
+- [x] Switched project design and documentation to the real UCI dataset.
+- [x] Added local profiling and cleaning starter scripts.
+- [x] Replaced the old synthetic tests with UCI cleaning-rule unit tests.
+- [x] Reworked Snowflake SQL, ADF guides, and Power BI plan for encounter/readmission data.
+- [ ] Download and inspect the original UCI files locally.
+- [ ] Run profiling, cleaning and unit tests; record actual output.
+- [ ] Validate Snowflake SQL and reconcile loaded rows.
+- [ ] Build and test the ADF pipeline.
+- [ ] Build and validate the Power BI report.
+- [ ] Add genuine screenshots and execution evidence.
+
+**Status honesty:** checked items mean the files/documentation have been added to GitHub. They do not mean the scripts, SQL, cloud pipeline or dashboard have been executed successfully.
