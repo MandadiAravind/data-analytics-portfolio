@@ -1,17 +1,16 @@
-# Obtain the real UCI dataset
+# Download and prepare the real UCI dataset
 
 ## Official download
 
-Open the [UCI Diabetes 130-US Hospitals dataset page](https://archive.ics.uci.edu/dataset/296/diabetes).
+Open the [UCI Diabetes 130-US Hospitals dataset page](https://archive.ics.uci.edu/dataset/296/diabetes), download the ZIP and extract it.
 
-Download the dataset ZIP and extract it. It contains:
+You need both files:
+- `diabetic_data.csv` — encounter-level hospital records.
+- `IDS_mapping.csv` — lookup descriptions for admission type, discharge disposition and admission source codes.
 
-- `diabetic_data.csv` — hospital encounter records.
-- `IDS_mapping.csv` — lookup values for admission type, discharge disposition and admission source IDs.
+## Place the files locally
 
-## Put the files in the project
-
-Inside `Project-3-Healthcare-Data-Engineering`, create this folder:
+In the Project 3 folder, create:
 
 ```text
 data/
@@ -20,25 +19,46 @@ data/
     └── IDS_mapping.csv
 ```
 
-Do not rename the files yet. Do not upload these raw CSVs to GitHub. The repository's `.gitignore` should exclude `data/raw/`.
+Keep these original files unchanged. The repository ignores `data/raw/` and `data/processed/`; do not force-add the raw or processed patient-level data to public GitHub.
 
 ## Dataset facts
 
-- 101,766 encounter records.
-- Data from 130 US hospitals and integrated delivery networks.
+- 101,766 encounter records from 130 US hospitals and integrated delivery networks.
 - Historical period: 1999–2008.
-- Main outcome: `readmitted`.
-- UCI lists 47 features and notes demographic fields including age, gender and race.
-- License: Creative Commons Attribution 4.0 (CC BY 4.0).
+- 47 features plus identifiers and a readmission target in the source CSV.
+- `readmitted` categories: `<30`, `>30`, and `NO`.
+- License: CC BY 4.0. Cite Clore et al. (2014), UCI DOI 10.24432/C5230J.
 
-## What we will do after downloading
+## First local run
 
-1. Open the CSV in a spreadsheet or Python and inspect the first few rows.
-2. Understand the column names and what one row represents.
-3. Check missing values, duplicates and special values such as `?`.
-4. Use `IDS_mapping.csv` to interpret the three coded ID columns.
-5. Only then design the Python cleaning steps and Snowflake tables.
+Open a terminal in the Project 3 folder and run:
 
-## Citation
+```bash
+python -m pip install -r requirements.txt
+python src/profile_data.py
+```
+
+The profiling script displays the dataset dimensions, column names, first rows, missing markers and readmission categories. Read the output before cleaning.
+
+Then run:
+
+```bash
+python src/prepare_data.py
+python src/validate_data.py
+python -m unittest discover -s tests -v
+```
+
+The cleaned file is written to `data/processed/encounters_clean.csv`. It is local-only and ignored by Git.
+
+## Important concepts
+
+- One row represents a hospital encounter, not one unique patient.
+- `patient_nbr` may repeat. Do not remove repeated patient IDs.
+- `encounter_id` identifies an encounter and should be unique.
+- `?` is a missing-value marker in selected source fields; do not replace it with zero.
+- `IDS_mapping.csv` contains multiple mapping sections. Inspect it before trying to load it as a regular one-header CSV.
+- The dataset is historical and contains demographic and clinical fields. Use only for responsible, aggregate learning; do not attempt re-identification or make individual medical decisions.
+
+## Attribution
 
 Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US Hospitals for Years 1999–2008*. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.
