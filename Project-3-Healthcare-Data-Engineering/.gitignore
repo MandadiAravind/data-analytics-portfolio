@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+# Ignore generated sample data; keep the folder in Git.
+data/sample/*.csv
+!data/sample/.gitkeep
