@@ -1,52 +1,33 @@
-// Create these measures after loading the matching Gold views.
-// The appointment Gold view is aggregated; SUM the count column, not COUNTROWS.
+-- Create these measures on the imported encounter table (rename it Encounters).
+Total Encounters =
+COUNTROWS ( Encounters )
 
-Total Appointments =
-SUM ( APPOINTMENT_DAILY_SUMMARY[APPOINTMENT_COUNT] )
+Unique Patients =
+DISTINCTCOUNT ( Encounters[patient_nbr] )
 
-Completed Appointments =
+Readmitted Within 30 Days =
 CALCULATE (
-    [Total Appointments],
-    APPOINTMENT_DAILY_SUMMARY[STATUS] = "Completed"
+    [Total Encounters],
+    Encounters[readmitted] = "<30"
 )
 
-Cancelled Appointments =
+Readmitted After 30 Days =
 CALCULATE (
-    [Total Appointments],
-    APPOINTMENT_DAILY_SUMMARY[STATUS] = "Cancelled"
+    [Total Encounters],
+    Encounters[readmitted] = ">30"
 )
 
-No-Show Appointments =
+Not Readmitted =
 CALCULATE (
-    [Total Appointments],
-    APPOINTMENT_DAILY_SUMMARY[STATUS] = "No-show"
+    [Total Encounters],
+    Encounters[readmitted] = "NO"
 )
 
-Appointment Completion Rate =
-DIVIDE ( [Completed Appointments], [Total Appointments], 0 )
+Under 30 Day Readmission Share =
+DIVIDE ( [Readmitted Within 30 Days], [Total Encounters], 0 )
 
-Appointment Cancellation Rate =
-DIVIDE ( [Cancelled Appointments], [Total Appointments], 0 )
+Average Length of Stay =
+AVERAGE ( Encounters[time_in_hospital] )
 
-Appointment No-Show Rate =
-DIVIDE ( [No-Show Appointments], [Total Appointments], 0 )
-
-Total Admissions =
-SUM ( ADMISSION_SUMMARY[ADMISSION_COUNT] )
-
-Average Length of Stay (Days) =
-DIVIDE (
-    SUMX (
-        ADMISSION_SUMMARY,
-        ADMISSION_SUMMARY[AVG_LENGTH_OF_STAY_DAYS]
-            * ADMISSION_SUMMARY[ADMISSION_COUNT]
-    ),
-    [Total Admissions],
-    0
-)
-
-Total Bills =
-SUM ( BILLING_SUMMARY[BILL_COUNT] )
-
-Total Billed Amount =
-SUM ( BILLING_SUMMARY[TOTAL_BILLED_AMOUNT] )
+Average Medications per Encounter =
+AVERAGE ( Encounters[num_medications] )
