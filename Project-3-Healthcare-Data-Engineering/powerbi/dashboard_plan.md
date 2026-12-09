@@ -1,61 +1,30 @@
-# Power BI Dashboard Plan
+# Power BI Dashboard — Hospital Readmission Analysis
 
-> The report is planned but a PBIX file has not yet been created. Build it after the Snowflake Gold views have been validated.
+## Data source
+Use the Snowflake Gold views after they have been created and reconciled:
+- `HEALTHCARE_READMISSION.GOLD.READMISSION_OVERVIEW`
+- `HEALTHCARE_READMISSION.GOLD.READMISSION_BY_AGE`
 
-## Data sources
+For initial local practice, use `data/processed/encounters_clean.csv` after running the Python preparation script.
 
-Connect Power BI to Snowflake and import or DirectQuery the following views:
-- `GOLD.APPOINTMENT_DAILY_SUMMARY`
-- `GOLD.ADMISSION_SUMMARY`
-- `GOLD.BILLING_SUMMARY`
+## Page 1 — Readmission overview
+- KPI: total encounters
+- KPI: unique patients
+- KPI: encounters readmitted within 30 days
+- KPI: average length of stay
+- Donut: readmission outcome (`NO`, `>30`, `<30`)
+- Column chart: encounters by readmission outcome
 
-For richer date and city filtering, create detailed Gold views or dimensions before building the report. The current summary views support the measures below but are not a complete star schema.
+## Page 2 — Encounter patterns
+- Bar chart: readmission outcome by age band
+- Bar chart: average hospital stay by readmission outcome
+- Scatter or column chart: prior inpatient visits vs readmission category (interpret as association only)
+- Slicers: age band, gender, race, admission type
 
-## Page 1 - Operations overview
+## Modelling notes
+- One row represents an encounter, not a unique person.
+- `patient_nbr` may repeat across encounters; use distinct count for unique patients.
+- Treat `readmitted = <30` as the under-30-day category. Do not call it a causal risk estimate.
+- Demographic comparisons are descriptive and must not be used for individual decisions.
 
-Cards:
-- Total appointments
-- Completed appointments
-- Appointment completion rate
-- Cancellation rate
-- No-show rate
-- Total admissions
-- Average length of stay
-
-Visuals:
-- Appointments by department
-- Appointment status distribution
-- Appointments by date
-
-## Page 2 - Appointment operations
-
-- Appointment count by department and status
-- Daily appointment volume
-- Completion, cancellation and no-show rates
-- Slicers: date, department and status (where fields are available in the connected model)
-
-## Page 3 - Admissions
-
-- Admissions by department
-- Average length of stay by department
-- Admissions count and length-of-stay comparison
-
-## Page 4 - Billing
-
-- Total bills
-- Total billed amount
-- Amount by payment status
-- Bill count by payment status
-
-Amounts are generic numeric units. Do not add a currency symbol because the synthetic dataset does not define a currency.
-
-## DAX
-
-Use [measures.dax](measures.dax) as a starting point. The appointment Gold view is already aggregated, so the total appointment measure must SUM its `APPOINTMENT_COUNT` column. Validate each measure against SQL totals.
-
-## Model and validation notes
-
-- The three Gold views are separate aggregates. Avoid creating unsupported relationships between them.
-- For a single integrated report with shared date and department slicers, build conformed Date and Department dimensions or additional detail-level Gold views.
-- Validate relationship cardinality and measure totals against Snowflake.
-- Do not imply clinical quality, diagnosis or patient outcomes from this operational sample.
+No PBIX file is included. Build and validate the report before adding screenshots or claiming it is complete.
