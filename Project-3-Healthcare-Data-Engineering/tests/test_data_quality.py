@@ -1,6 +1,12 @@
 """Unit tests for UCI dataset preparation and validation."""
+import sys
 import unittest
+from pathlib import Path
+
 import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.prepare_data import clean_encounters
 from src.validate_data import validate
@@ -42,7 +48,9 @@ class TestUCIEncounterData(unittest.TestCase):
     def test_invalid_readmission_is_reported(self):
         data = self.data.iloc[:2].copy()
         data.loc[0, "readmitted"] = "UNKNOWN"
-        self.assertTrue(any("Unexpected readmission" in e for e in validate(clean_encounters(data))))
+        self.assertTrue(
+            any("Unexpected readmission" in e for e in validate(clean_encounters(data)))
+        )
 
 
 if __name__ == "__main__":
