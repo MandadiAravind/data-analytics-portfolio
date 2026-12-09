@@ -1,0 +1,2 @@
+# The sample-data generator uses only the Python standard library.
+# Add packages here only when the project needs them.
